@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Compact Gix",
+  "version": "1.0.0",
+  "description": "Compact Gix — chess analysis overlay for chess.com and lichess. (atmin fokus TKA dulu)",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "32":  "icons/icon32.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self';"
+  },
+
+  "permissions": ["storage", "activeTab", "scripting", "alarms", "tabs"],
+
+  "host_permissions": [
+    "https://www.chess.com/*",
+    "https://lichess.org/*"
+  ],
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/*",
+        "https://lichess.org/*"
+      ],
+      "js": [
+        "content/chess-utils.js",
+        "content/state.js",
+        "content/engine-manager.js",
+        "content/personality.js",
+        "content/board-chesscom.js",
+        "content/board-lichess.js",
+        "content/board-router.js",
+        "content/brilliant-focus.js",
+        "content/auto-move.js",
+        "content/drawing.js",
+        "content/widget.js",
+        "content/content.js"
+      ],
+      "css": ["content/widget.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content/widget.css",
+        "engine-host.html",
+        "engine-host.js",
+        "engines/stockfish/stockfish-19-lite-single.js",
+        "engines/stockfish/stockfish-19-lite-single.wasm"
+      ],
+      "matches": [
+        "https://www.chess.com/*",
+        "https://lichess.org/*"
+      ]
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Compact Gix",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "32":  "icons/icon32.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}

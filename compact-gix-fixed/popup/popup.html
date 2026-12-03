@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>♟ Compact Gix</h1>
+    <p class="hint">Open a chess.com or lichess game to see the widget overlay.</p>
+    <div class="row">
+      <label>Engine</label>
+      <select id="engine">
+        <option value="stockfish">Stockfish</option>
+        <option value="lc0">Lc0</option>
+        <option value="maia">Maia</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>Personality</label>
+      <select id="personality">
+        <option value="best">Best</option>
+        <option value="human">Human</option>
+        <option value="aggressive">Aggressive</option>
+        <option value="positional">Positional</option>
+        <option value="endgame">Endgame</option>
+        <option value="brilliant">Brilliant Focus</option>
+      </select>
+    </div>
+    <div class="row">
+      <label>ELO</label>
+      <input type="range" id="elo" min="600" max="3000" step="50">
+      <span id="elo-val">1800</span>
+    </div>
+    <div class="row">
+      <label>Arrows</label>
+      <input type="number" id="arrows" min="1" max="5" style="width:60px">
+    </div>
+    <p class="hint">Engines live in <code>engines/stockfish/</code> and <code>engines/lc0/</code>.</p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

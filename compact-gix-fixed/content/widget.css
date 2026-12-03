@@ -1,0 +1,99 @@
+#coach-widget-host {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 2147483000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+#coach-widget-host * { box-sizing: border-box; }
+
+.coach-widget {
+  width: 300px;
+  background: #14161b;
+  border: 1px solid #2a2e36;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  color: #e8ecf1;
+  font-size: 13px;
+  overflow: hidden;
+}
+.coach-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px; background: #1a1d23; border-bottom: 1px solid #2a2e36;
+  cursor: move; user-select: none;
+}
+.coach-title { font-weight: 700; letter-spacing: 0.3px; color: #4ea8de; }
+.coach-title span { color: #94a1b2; font-weight: 400; }
+.coach-ctrls { display: flex; gap: 6px; }
+.coach-ctrls button {
+  background: none; border: none; color: #94a1b2; cursor: pointer;
+  font-size: 14px; padding: 2px 6px; border-radius: 4px;
+}
+.coach-ctrls button:hover { background: #2a2e36; color: #e8ecf1; }
+.coach-body { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+.coach-row { display: flex; flex-direction: column; gap: 4px; }
+.coach-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #94a1b2; }
+
+.coach-engine-row { display: flex; gap: 4px; }
+.coach-engine-row button {
+  flex: 1; padding: 6px 4px; border-radius: 6px;
+  background: #1a1d23; border: 1px solid #2a2e36; color: #94a1b2;
+  font-size: 11px; cursor: pointer;
+}
+.coach-engine-row button.active { background: #1e5a7d; color: #fff; border-color: #7cc3ee; }
+
+.coach-personalities { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.coach-personalities button {
+  padding: 6px 6px; border-radius: 6px; background: #1a1d23;
+  border: 1px solid #2a2e36; color: #94a1b2; cursor: pointer;
+  font-size: 11px; text-align: center;
+}
+.coach-personalities button.active { background: #1e5a7d; color: #fff; border-color: #7cc3ee; }
+.coach-personalities button.brilliant.active { background: #b8960f; border-color: #ffd700; color: #fff; }
+
+.coach-elo-row { display: flex; align-items: center; gap: 8px; }
+.coach-elo-row input[type=range] { flex: 1; accent-color: #4ea8de; }
+.coach-elo-val { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.coach-arrows-row { display: flex; gap: 4px; }
+.coach-arrows-row button {
+  flex: 1; padding: 5px 0; border-radius: 6px;
+  background: #1a1d23; border: 1px solid #2a2e36;
+  color: #94a1b2; cursor: pointer; font-size: 12px;
+}
+.coach-arrows-row button.active { background: #1e5a7d; color: #fff; border-color: #7cc3ee; }
+
+.coach-toggles { display: flex; flex-direction: column; gap: 4px; }
+.coach-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 4px 8px; background: #1a1d23; border: 1px solid #2a2e36; border-radius: 6px;
+  cursor: pointer; font-size: 12px;
+}
+.coach-toggle.on { border-color: #7cc3ee; background: #0f1e28; }
+.coach-toggle .dot { width: 10px; height: 10px; border-radius: 50%; background: #3a3f4a; }
+.coach-toggle.on .dot { background: #4ea8de; box-shadow: 0 0 6px #4ea8de; }
+.coach-toggle.warn { border-color: #6d4a2a; }
+
+.coach-status {
+  padding: 6px 8px; background: #0f1115; border-radius: 6px;
+  font-size: 11px; color: #94a1b2;
+  display: flex; justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+.coach-status .eval { color: #4ea8de; font-weight: 700; }
+.coach-status .eval.neg { color: #e36588; }
+.coach-status .best { color: #e8ecf1; font-weight: 600; }
+.coach-warning { font-size: 10px; color: #f2b705; padding: 4px 8px; background: #2a2410; border-radius: 6px; }
+.coach-collapsed .coach-body { display: none; }
+.coach-loading { color: #f2b705; font-size: 11px; padding: 2px 0; }
+
+.coach-overlay { pointer-events: none; }
+.coach-pulse-rect { animation: coach-pulse 1.2s ease-in-out infinite; }
+@keyframes coach-pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.75; }
+}
+.coach-note {
+  font-size: 10px; line-height: 1.4; color: #f2b705;
+  padding: 6px 8px; background: #2a2410; border-radius: 6px;
+}
