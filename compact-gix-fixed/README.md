@@ -1,7 +1,3 @@
-# Compact Gix
-
-Multi-engine chess analysis overlay for chess.com and lichess.org.
-
 ## Setup
 
 1. Paste all files into the folder tree.
@@ -24,18 +20,8 @@ and add `"content/widget.css"` to `web_accessible_resources[0].resources`:
 - **💎 Brilliant Focus** — only sound sacrifices; falls back to a grey
   "best" arrow when none exist
 
-## Fair-play warning
+## Lichess
 
-Auto-move and premove may violate fair-play policy on rated games.
-**Use only in analysis boards, unrated/practice games, or study.**
-Both toggles are OFF by default.
+Lichess sucks and it doesn't work.
 
-### Lichess fair-play note
 
-Compact Gix engine suggestions are limited to Lichess Analysis, Study, Editor,
-and Import pages. It does not provide engine hints, automatic moves, or premoves
-on active Lichess game pages. Use the Analysis board after a game has finished.
-
-In Lichess Human mode, the overlay can show multiple candidate moves while
-Auto Move is off. Candidate arrows are graded from their evaluation loss; the
-human-style move selection is separate from Auto Move.
