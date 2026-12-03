@@ -35,3 +35,7 @@ The workaround: the content script injects a hidden `<iframe>` pointing at `engi
 ## TL;DR
 
 cheat for chess and lichess that lets you see the best move wiht different personality. Brilliants will be marked in gold with !! exclamation mark and it only shows one arrow. it also goes the same for human mode.
+
+## Note
+
+Lichess sucks and it's buggy. Lc0 folder is empty too
